@@ -1,0 +1,22 @@
+# ROS 2 build artifacts
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# PlatformIO build artifacts
+esp32_can_rx/.pio/
+.pio/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# OS / Editor / Secrets
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+.env
+*.pem
+*.key

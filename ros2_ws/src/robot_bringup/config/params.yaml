@@ -1,0 +1,41 @@
+# 足回り試走のパラメータ（すべてここに集める）。仕様書 §6
+
+joy_node:
+  ros__parameters:
+    device_id: 0
+    autorepeat_rate: 20.0
+    deadzone: 0.05
+
+teleop_node:
+  ros__parameters:
+    # 軸・ボタンの番号は「仮」（DS4 でよくある値）。
+    # 実機で `ros2 topic echo /joy` を見て書き換えること（仕様書 §5.1）
+    axis_linear_x: 1     # 仮：左スティック上下
+    axis_linear_y: 0     # 仮：左スティック左右
+    axis_angular_z: 3    # 仮：右スティック左右
+    button_slow: 5       # 仮：R1
+    # 符号：スティックを上で前進、左で左へ平行移動、左で反時計回りになるように。
+    # 合わない軸は -1.0 にする
+    sign_linear_x: 1.0
+    sign_linear_y: 1.0
+    sign_angular_z: 1.0
+    scale_linear: 0.5    # [m/s]  スティックを倒しきったときの速さ
+    scale_angular: 1.5   # [rad/s]
+    slow_factor: 0.3     # R1 を押している間はこの倍率
+
+omni_drive_node:
+  ros__parameters:
+    # 車輪の寸法は「仮」。ハード班から値をもらったら書き換える（仕様書 §9）
+    wheel_radius: 0.05   # 仮 [m] 車輪半径 r
+    wheel_base_L: 0.25   # 仮 [m] 機体中心〜車輪の距離 L
+    wheel_angles_deg: [45.0, -45.0, 135.0, -135.0]  # 仮 [deg] FL, FR, RL, RR（×配置）
+    publish_rate: 50.0   # [Hz] /wheel_cmd を出す周期
+
+can_bridge_node:
+  ros__parameters:
+    can_interface: can0  # ESP32 なしで確認するときは vcan0
+    can_bitrate: 1000000 # [bps] can_up.sh が使う（ノードは使わない）
+    cmd_id: 0x100        # 速度指令フレームの ID
+    cmd_scale: 100       # 1 = 0.01 rad/s
+    wheel_signs: [1, 1, 1, 1]  # FL, FR, RL, RR。逆に回る車輪は -1 にする
+    reopen_period: 1.0   # [s] can0 が開けないときに開き直す間隔
