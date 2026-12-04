@@ -19,6 +19,7 @@ setup(
     entry_points={
         'console_scripts': [
             'udp_joy_node = udp_joy_bridge.udp_joy_node:main',
+            'udp_imu_node = udp_joy_bridge.udp_imu_node:main',
         ],
     },
 )

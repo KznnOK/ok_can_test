@@ -4,7 +4,7 @@ ros2_ws/install/
 ros2_ws/log/
 
 # PlatformIO build artifacts
-esp32_can_rx/.pio/
+firmware/**/.pio/
 .pio/
 
 # Python
